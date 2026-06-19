@@ -1,0 +1,749 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Reka Bakes | Mobile App</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* --- CSS VARIABLES --- */
+        :root {
+            --olive-green: #48513b;
+            --light-cream: #f4f1ea;
+            --pure-white: #ffffff;
+            --dark-text: #2c3124;
+            --muted-text: #606856;
+            --gold-glow: rgba(212, 175, 55, 0.5);
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Plus Jakarta Sans', sans-serif;
+            --transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        /* --- STYLES FOR EDGE-TO-EDGE LAYOUT --- */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--dark-text);
+            background-color: var(--pure-white);
+            line-height: 1.4;
+            padding-bottom: 70px; /* Space for fixed bottom navigation bar */
+            -webkit-text-size-adjust: 100%;
+        }
+
+        /* --- INTERACTIVE TOUCH GLOW --- */
+        img, .menu-card, .scroll-item, .feed-card, .process-card, .payment-method-card {
+            cursor: pointer;
+            transition: var(--transition);
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        img:active, .menu-card:active, .scroll-item:active, .feed-card:active, .payment-method-card:active {
+            transform: scale(0.98);
+            box-shadow: 0 0 15px 5px var(--gold-glow);
+        }
+
+        /* --- COMPACT HEADERS & TEXT --- */
+        h2 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--olive-green);
+            padding: 24px 14px 4px 14px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            padding: 0 14px 16px 14px;
+        }
+
+        /* --- TOP BRAND HEADER BAR --- */
+        .top-app-bar {
+            background-color: var(--olive-green);
+            padding: 12px 14px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.12);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .main-logo {
+            height: 36px;
+            width: auto;
+            border-radius: 50%;
+            background: #fff;
+        }
+
+        .logo-text {
+            font-family: var(--font-heading);
+            color: var(--light-cream);
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        .order-btn-top {
+            background-color: var(--light-cream);
+            color: var(--olive-green);
+            border: none;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        /* --- HERO BANNER --- */
+        .hero-banner {
+            position: relative;
+            background-color: var(--olive-green);
+            width: 100%;
+            height: 240px;
+            overflow: hidden;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.55;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 14px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.9));
+            color: var(--light-cream);
+        }
+
+        .hero-overlay h1 {
+            font-family: var(--font-heading);
+            font-size: 1.9rem;
+            line-height: 1.2;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .hero-overlay p {
+            font-size: 0.88rem;
+            opacity: 0.9;
+        }
+
+        /* --- QUICK BITES SERVICES --- */
+        .bites-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 10px 14px 16px 14px;
+        }
+
+        .bite-card {
+            background: var(--light-cream);
+            padding: 14px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .bite-icon {
+            font-size: 1.5rem;
+            margin-bottom: 4px;
+        }
+
+        .bite-card h4 {
+            font-size: 0.88rem;
+            color: var(--olive-green);
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .bite-card p {
+            font-size: 0.78rem;
+            color: var(--muted-text);
+        }
+
+        /* --- HORIZONTAL STREAMLINED SCROLL --- */
+        .scroll-container {
+            display: flex;
+            gap: 12px;
+            overflow-x: auto;
+            padding: 0 14px 16px 14px;
+            scroll-snap-type: x mandatory;
+            scrollbar-width: none;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        .scroll-container::-webkit-scrollbar {
+            display: none;
+        }
+
+        .scroll-item {
+            flex: 0 0 160px;
+            scroll-snap-align: start;
+            background: var(--light-cream);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.04);
+        }
+
+        .scroll-item img {
+            width: 100%;
+            height: 110px;
+            object-fit: cover;
+        }
+
+        .scroll-info {
+            padding: 10px;
+        }
+
+        .scroll-info h3 {
+            font-size: 0.85rem;
+            color: var(--dark-text);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            font-weight: 600;
+        }
+
+        .scroll-price {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--olive-green);
+            display: block;
+            margin-top: 4px;
+        }
+
+        /* --- FEED-STYLE CONTAINER (YouTube Style) --- */
+        .feed-container {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            background-color: #f0ede6;
+            padding: 6px 0;
+        }
+
+        .feed-card {
+            background-color: var(--pure-white);
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .feed-card img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .feed-details {
+            padding: 14px;
+        }
+
+        .feed-details h3 {
+            font-family: var(--font-heading);
+            font-size: 1.25rem;
+            color: var(--dark-text);
+            margin-bottom: 4px;
+            font-weight: 600;
+        }
+
+        .feed-details p {
+            font-size: 0.85rem;
+            color: var(--muted-text);
+            line-height: 1.4;
+        }
+
+        /* --- PROCESS LIST --- */
+        .process-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 14px 16px 14px;
+        }
+        
+        .process-card {
+            background: var(--light-cream);
+            padding: 16px;
+            border-radius: 12px;
+            display: flex;
+            gap: 16px;
+            align-items: flex-start;
+        }
+        
+        .process-num {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            color: var(--olive-green);
+            opacity: 0.4;
+            font-style: italic;
+            font-weight: 700;
+            line-height: 1;
+        }
+        
+        .process-info h3 {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--olive-green);
+            margin-bottom: 4px;
+        }
+        
+        .process-info p {
+            font-size: 0.82rem;
+            color: var(--muted-text);
+        }
+
+        /* --- TESTIMONIAL FEED --- */
+        .reviews-container {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 0 14px 16px 14px;
+        }
+
+        .review-card {
+            background: var(--pure-white);
+            border: 1px solid #e6e2da;
+            padding: 16px;
+            border-radius: 12px;
+        }
+
+        .review-stars {
+            color: #d4af37;
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+        }
+
+        .review-text {
+            font-size: 0.85rem;
+            font-style: italic;
+            color: var(--dark-text);
+            margin-bottom: 8px;
+        }
+
+        .review-author {
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--olive-green);
+        }
+
+        /* --- POPUP SHEET COMMON OVERLAY CONFIG --- */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(4px);
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            z-index: 2000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .popup-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .popup-box {
+            background-color: var(--light-cream);
+            padding: 30px 18px 24px 18px;
+            border-top-left-radius: 20px;
+            border-top-right-radius: 20px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            transform: translateY(100%);
+            transition: transform 0.3s ease;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.15);
+            max-height: 85vh;
+            overflow-y: auto;
+        }
+
+        .popup-overlay.active .popup-box {
+            transform: translateY(0);
+        }
+
+        .popup-close-btn {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            width: 28px;
+            height: 28px;
+            background-color: rgba(0,0,0,0.05);
+            color: var(--olive-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        /* --- CHOSEN PAYMENT PROCESS SHEETS --- */
+        .payment-summary-box {
+            background-color: var(--pure-white);
+            border-radius: 12px;
+            padding: 16px;
+            margin: 15px 0;
+            text-align: left;
+            border: 1px solid #e4e2dc;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+            color: var(--muted-text);
+        }
+
+        .summary-row.total {
+            border-top: 1px dashed #ccc;
+            padding-top: 8px;
+            margin-top: 8px;
+            font-weight: 700;
+            color: var(--dark-text);
+            font-size: 1rem;
+        }
+
+        .payment-methods-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method-card {
+            background-color: var(--pure-white);
+            border: 1px solid #e4e2dc;
+            padding: 14px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .payment-method-card input {
+            accent-color: var(--olive-green);
+            margin-left: auto;
+            width: 18px;
+            height: 18px;
+        }
+
+        .popup-input {
+            width: 100%;
+            padding: 14px;
+            border-radius: 25px;
+            border: 1px solid #ccc;
+            margin-bottom: 12px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .popup-btn {
+            background-color: var(--olive-green);
+            color: var(--light-cream);
+            width: 100%;
+            padding: 14px;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        /* --- APP FLOATING BOTTOM NAVIGATION --- */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60px;
+            background-color: var(--pure-white);
+            border-top: 1px solid #e4e2dc;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            z-index: 1000;
+            padding-bottom: env(safe-area-inset-bottom);
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--muted-text);
+            font-size: 0.72rem;
+            text-decoration: none;
+            font-weight: 500;
+            flex: 1;
+            padding: 6px 0;
+        }
+
+        .nav-item.active {
+            color: var(--olive-green);
+            font-weight: 600;
+        }
+
+        .nav-icon {
+            font-size: 1.35rem;
+            margin-bottom: 2px;
+        }
+
+        footer {
+            background-color: var(--dark-text);
+            color: var(--light-cream);
+            text-align: center;
+            padding: 24px 14px;
+            font-size: 0.78rem;
+            opacity: 0.95;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="popup-overlay" id="discountPopup">
+        <div class="popup-box">
+            <div class="popup-close-btn" onclick="closePopup('discountPopup')">&times;</div>
+            <h2>10% OFF</h2>
+            <p>Join our bakery circle and unlock instant coupon codes on your initial treats.</p>
+            <input type="email" placeholder="Your email address" class="popup-input" id="popupEmail">
+            <button class="popup-btn" onclick="claimOffer()">Claim 10% Coupon</button>
+        </div>
+    </div>
+
+    <div class="popup-overlay" id="paymentSheet">
+        <div class="popup-box" style="text-align: left;">
+            <div class="popup-close-btn" onclick="closePopup('paymentSheet')">&times;</div>
+            <h2 style="padding: 0 0 5px 0;">Secure Checkout</h2>
+            <p style="padding: 0; font-size: 0.85rem;">Review your item order basket details below.</p>
+            
+            <div class="payment-summary-box">
+                <div class="summary-row">
+                    <span id="basketItemName">Artisan Pastry & Drink Combo</span>
+                    <span id="basketItemPrice">$11.25</span>
+                </div>
+                <div class="summary-row">
+                    <span>App Delivery / Pickup Fee</span>
+                    <span>Free</span>
+                </div>
+                <div class="summary-row total">
+                    <span>Total Amount</span>
+                    <span id="basketTotal">$11.25</span>
+                </div>
+            </div>
+
+            <h3 style="font-size: 1rem; margin-bottom: 12px; color: var(--olive-green);">Select Payment Method</h3>
+            <div class="payment-methods-list">
+                <div class="payment-method-card" onclick="document.getElementById('payApple').checked = true">
+                    <span>📱 Apple Pay / Google Pay</span>
+                    <input type="radio" name="payMethod" id="payApple" checked>
+                </div>
+                <div class="payment-method-card" onclick="document.getElementById('payCard').checked = true">
+                    <span>💳 Credit / Debit Card</span>
+                    <input type="radio" name="payMethod" id="payCard">
+                </div>
+                <div class="payment-method-card" onclick="document.getElementById('payCash').checked = true">
+                    <span>🏪 Pay at Counter on Pickup</span>
+                    <input type="radio" name="payMethod" id="payCash">
+                </div>
+            </div>
+
+            <button class="popup-btn" onclick="executePayment()">Authorize & Pay Now</button>
+        </div>
+    </div>
+
+    <div class="top-app-bar">
+        <div class="logo-container">
+            <img src="Gemini_Generated_Image_c7nt5hc7nt5hc7nt.png" alt="Logo" class="main-logo" onerror="this.style.display='none'">
+            <span class="logo-text">Reka Bakes</span>
+        </div>
+        <button class="order-btn-top" onclick="openPayment('Signature Bakery Combo', 12.50)">Order</button>
+    </div>
+
+    <div class="hero-banner" id="home">
+        <img src="https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&q=80&w=600" alt="Cover">
+        <div class="hero-overlay">
+            <h1>Freshly Baked Daily</h1>
+            <p>Specialty espresso extractions meets crisp morning dough.</p>
+        </div>
+    </div>
+
+    <div class="bites-grid">
+        <div class="bite-card" onclick="openPayment('Specialty Arabica Coffee', 5.25)">
+            <div class="bite-icon">☕</div>
+            <h4>100% Arabica</h4>
+            <p>Tap to pre-order</p>
+        </div>
+        <div class="bite-card" onclick="openPayment('Fresh In-House Croissant', 4.50)">
+            <div class="bite-icon">🥐</div>
+            <h4>In-House</h4>
+            <p>Tap to pre-order</p>
+        </div>
+    </div>
+
+    <h2 id="specials">Weekly Specials</h2>
+    <p class="section-subtitle">Swipe horizontally and tap items to initiate instant checkout.</p>
+    <div class="scroll-container">
+        <div class="scroll-item" onclick="openPayment('Double Baked Almond Croissant', 5.50)">
+            <img src="https://images.unsplash.com/photo-1608686207856-001b95cf60ca?auto=format&fit=crop&q=80&w=300" alt="Pastry">
+            <div class="scroll-info">
+                <h3>Almond Croissant</h3>
+                <span class="scroll-price">$5.50</span>
+            </div>
+        </div>
+        <div class="scroll-item" onclick="openPayment('Glazed Fresh Berry Tart', 6.20)">
+            <img src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&q=80&w=300" alt="Pastry">
+            <div class="scroll-info">
+                <h3>Glazed Berry Tart</h3>
+                <span class="scroll-price">$6.20</span>
+            </div>
+        </div>
+        <div class="scroll-item" onclick="openPayment('Ceremonial Matcha Latte', 5.75)">
+            <img src="https://images.unsplash.com/photo-1541167760496-1628856ab772?auto=format&fit=crop&q=80&w=300" alt="Pastry">
+            <div class="scroll-info">
+                <h3>Ceremonial Matcha</h3>
+                <span class="scroll-price">$5.75</span>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="menu">Menu Categories</h2>
+    <p class="section-subtitle">Tap on category blocks to proceed straight to card processing options.</p>
+    <div class="feed-container">
+        <div class="feed-card" onclick="openPayment('Espresso Flight Bundle', 8.50)">
+            <img src="https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&q=80&w=500" alt="Espresso">
+            <div class="feed-details">
+                <h3>Espresso Creations</h3>
+                <p>Carefully calibrated specialty espresso extractions balanced beautifully with microfoam textures.</p>
+            </div>
+        </div>
+        <div class="feed-card" onclick="openPayment('Signature Cupcake Box', 14.00)">
+            <img src="https://images.unsplash.com/photo-1576618148400-f54bed99fcfd?auto=format&fit=crop&q=80&w=500" alt="Cupcakes">
+            <div class="feed-details">
+                <h3>Signature Cupcakes</h3>
+                <p>Light sponge pastry layers crowned with organic vanilla buttermilk or fruit compound reduction infusions.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2>Our Baking Process</h2>
+    <p class="section-subtitle">How we prepare premium batches for your morning rituals.</p>
+    <div class="process-list">
+        <div class="process-card">
+            <div class="process-num">01</div>
+            <div class="process-info">
+                <h3>Slow Fermentation</h3>
+                <p>Dough is crafted manually and slow proofed over 24 hours to develop pristine texture and rich aromas.</p>
+            </div>
+        </div>
+        <div class="process-card">
+            <div class="process-num">02</div>
+            <div class="process-info">
+                <h3>Artisan Layering</h3>
+                <p>Pure imported butter is folded patiently into flaky sheets to guarantee clear definition in every crescent.</p>
+            </div>
+        </div>
+    </div>
+
+    <h2 id="about">Store Location</h2>
+    <p class="section-subtitle">Come visit our cozy neighborhood café corner.</p>
+    <div class="bites-grid">
+        <div class="bite-card" style="grid-column: span 2; text-align: left; background-color: var(--light-cream);">
+            <p style="color: var(--dark-text); font-size: 0.85rem; margin-bottom: 6px;">📍 <strong>Address:</strong> 124 Baker Street, City Center</p>
+            <p style="color: var(--dark-text); font-size: 0.85rem;">🕒 <strong>Hours:</strong> 6:00 AM – 4:00 PM</p>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Reka Bakes. All rights reserved. | by: Kavien</p>
+    </footer>
+
+    <div class="bottom-nav">
+        <a href="#home" class="nav-item active" onclick="setNavActive(this)">
+            <div class="nav-icon">🏠</div>Home
+        </a>
+        <a href="#specials" class="nav-item" onclick="setNavActive(this)">
+            <div class="nav-icon">⭐</div>Specials
+        </a>
+        <a href="#menu" class="nav-item" onclick="setNavActive(this)">
+            <div class="nav-icon">📖</div>Menu
+        </a>
+        <a href="#about" class="nav-item" onclick="setNavActive(this)">
+            <div class="nav-icon">📍</div>Visit
+        </a>
+    </div>
+
+    <script>
+        window.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                document.getElementById('discountPopup').classList.add('active');
+            }, 1500);
+        });
+
+        function closePopup(id) {
+            document.getElementById(id).classList.remove('active');
+        }
+
+        function claimOffer() {
+            const email = document.getElementById('popupEmail').value;
+            if (email.trim() !== "") {
+                alert("Coupon code successfully activated! Check your inbox.");
+                closePopup('discountPopup');
+            } else {
+                alert("Please enter a valid email address.");
+            }
+        }
+
+        // DYNAMIC PAYMENT INTERACTION SHEET
+        function openPayment(itemName, itemPrice) {
+            document.getElementById('basketItemName').innerText = itemName;
+            document.getElementById('basketItemPrice').innerText = "$" + itemPrice.toFixed(2);
+            document.getElementById('basketTotal').innerText = "$" + itemPrice.toFixed(2);
+            
+            // Slide up the payment gateway interface drawer
+            document.getElementById('paymentSheet').classList.add('active');
+        }
+
+        function executePayment() {
+            alert("🔒 Payment processing secure... Thank you! Your freshly baked order from Reka Bakes is authorized successfully.");
+            closePopup('paymentSheet');
+        }
+
+        function setNavActive(element) {
+            document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+            element.classList.add('active');
+        }
+    </script>
+</body>
+</html>
